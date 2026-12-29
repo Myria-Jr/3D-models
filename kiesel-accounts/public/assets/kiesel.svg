@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>Kiesel – mascot</title>
+<path fill="#AAAAAF" d="M197 101 C236 78 277 69 307 83 C349 102 377 151 404 193 C433 237 444 275 426 314 C411 345 375 362 335 379 C303 393 254 419 212 418 C175 417 132 392 101 358 C65 319 64 278 82 228 C102 173 151 129 197 101Z"/>
+<g fill="#242126" transform="rotate(-16 269 247)">
+<rect x="227" y="215" width="27" height="64" rx="13.5"/>
+<rect x="285" y="215" width="27" height="64" rx="13.5"/>
+</g></svg>

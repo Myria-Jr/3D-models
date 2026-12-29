@@ -1,3 +1,5 @@
+export const STUDIO_URL = "https://kieselstudio.com";
+
 export function escapeHtml(value) {
   return String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -7,6 +9,14 @@ export function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
+export function brandMarkup({ href = "/", assetBase = "" } = {}) {
+  const base = assetBase.replace(/\/$/, "");
+  return `<a class="brand" href="${escapeHtml(href)}" aria-label="Kiesel">
+      <img class="stone" src="${escapeHtml(base)}/assets/kiesel.svg" alt="" width="37" height="37" />
+      <img class="word" src="${escapeHtml(base)}/assets/wordmark.svg" alt="Kiesel" width="100" height="23" />
+    </a>`;
+}
+
 export function layout({ title, body, narrow = true }) {
   return `<!doctype html>
 <html lang="de">
@@ -14,22 +24,24 @@ export function layout({ title, body, narrow = true }) {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escapeHtml(title)} · Kiesel</title>
+  <link rel="icon" href="/assets/kiesel.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/">
-      <span class="stone" aria-hidden="true"></span>
-      <span>Kiesel Account</span>
-    </a>
+    ${brandMarkup({ href: STUDIO_URL })}
     <nav>
+      <a href="${STUDIO_URL}">Studio</a>
       <a href="/account">Konto</a>
     </nav>
   </header>
   <main class="${narrow ? "narrow" : "wide"}">
     ${body}
   </main>
-  <footer>Ein Konto für alle Kiesel-Studio-Websites.</footer>
+  <footer>
+    <a href="${STUDIO_URL}">kieselstudio.com</a>
+    <span>Ein Konto für alle Kiesel-Studio-Websites.</span>
+  </footer>
 </body>
 </html>`;
 }

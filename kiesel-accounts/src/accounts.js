@@ -15,7 +15,7 @@ import {
   sha256,
   verifyPassword,
 } from "./crypto.js";
-import { escapeHtml, layout, notice } from "./html.js";
+import { STUDIO_URL, escapeHtml, layout, notice } from "./html.js";
 
 const publicDir = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
 const SESSION_COOKIE = "kiesel_session";
@@ -45,6 +45,12 @@ async function route(req, res, issuer) {
 
   if (req.method === "GET" && path === "/styles.css") {
     return sendFile(res, "styles.css", "text/css; charset=utf-8");
+  }
+  if (req.method === "GET" && path === "/assets/kiesel.svg") {
+    return sendFile(res, "assets/kiesel.svg", "image/svg+xml");
+  }
+  if (req.method === "GET" && path === "/assets/wordmark.svg") {
+    return sendFile(res, "assets/wordmark.svg", "image/svg+xml");
   }
   if (req.method === "GET" && path === "/health") {
     return json(res, 200, { ok: true });
@@ -108,7 +114,8 @@ async function loginForm(req, res, url, error = "") {
       <input id="password" name="password" type="password" autocomplete="current-password" required />
       <div class="actions"><button type="submit">Anmelden</button></div>
     </form>
-    <p class="meta">Noch kein Konto? <a href="/register?next=${encodeURIComponent(next)}">Konto erstellen</a></p>`;
+    <p class="meta">Noch kein Konto? <a href="/register?next=${encodeURIComponent(next)}">Konto erstellen</a></p>
+    <p class="meta studio-link"><a href="${STUDIO_URL}">Zurück zu kieselstudio.com</a></p>`;
   send(res, error ? 401 : 200, layout({ title: "Anmelden", body }));
 }
 
@@ -151,7 +158,8 @@ async function registerForm(req, res, url, error = "") {
       <p class="meta">Mindestens 10 Zeichen.</p>
       <div class="actions"><button type="submit">Konto erstellen</button></div>
     </form>
-    <p class="meta">Schon ein Konto? <a href="/login?next=${encodeURIComponent(next)}">Anmelden</a></p>`;
+    <p class="meta">Schon ein Konto? <a href="/login?next=${encodeURIComponent(next)}">Anmelden</a></p>
+    <p class="meta studio-link"><a href="${STUDIO_URL}">Zurück zu kieselstudio.com</a></p>`;
   send(res, error ? 400 : 200, layout({ title: "Konto erstellen", body }));
 }
 

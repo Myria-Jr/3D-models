@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { randomToken, pkceChallenge, sha256 } from "./crypto.js";
-import { escapeHtml } from "./html.js";
+import { STUDIO_URL, brandMarkup, escapeHtml } from "./html.js";
 
 const STATE_COOKIE = "kiesel_demo_oauth";
 const SESSION_COOKIE = "kiesel_demo_session";
@@ -124,21 +124,29 @@ function current(req) {
 }
 
 function page(title, body) {
+  const accountsOrigin = process.env.KIESEL_ACCOUNTS_URL ?? "http://127.0.0.1:8787";
   return `<!doctype html>
 <html lang="de">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escapeHtml(title)}</title>
-  <link rel="stylesheet" href="${escapeHtml(process.env.KIESEL_ACCOUNTS_PUBLIC_CSS ?? "http://127.0.0.1:8787/styles.css")}" />
+  <link rel="icon" href="${escapeHtml(accountsOrigin)}/assets/kiesel.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="${escapeHtml(process.env.KIESEL_ACCOUNTS_PUBLIC_CSS ?? `${accountsOrigin}/styles.css`)}" />
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="stone" aria-hidden="true"></span><span>${escapeHtml(title)}</span></a>
-    <nav><a href="/">Start</a></nav>
+    ${brandMarkup({ href: STUDIO_URL, assetBase: accountsOrigin })}
+    <nav>
+      <a href="${STUDIO_URL}">Studio</a>
+      <a href="/">Start</a>
+    </nav>
   </header>
   <main class="narrow">${body}</main>
-  <footer>Mit Kiesel anmelden · ein Konto für alle Studio-Websites</footer>
+  <footer>
+    <a href="${STUDIO_URL}">kieselstudio.com</a>
+    <span>Mit Kiesel anmelden · ein Konto für alle Studio-Websites</span>
+  </footer>
 </body>
 </html>`;
 }
