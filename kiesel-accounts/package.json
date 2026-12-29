@@ -1,0 +1,19 @@
+{
+  "name": "kiesel-accounts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kiesel Studio accounts and Sign in with Kiesel for later studio websites.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/start.js",
+    "dev": "node src/start.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.3.14",
+    "pg": "8.16.3"
+  }
+}
